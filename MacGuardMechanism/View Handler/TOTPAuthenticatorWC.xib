@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24765" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24765"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="TOTPAuthenticatorWC" customModule="MacGuardMechanism" customModuleProvider="target">
+            <connections>
+                <outlet property="window" destination="F0z-JX-Cv5" id="gIp-Ho-8D9"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window title="Window" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" animationBehavior="default" id="F0z-JX-Cv5">
+            <windowStyleMask key="styleMask" closable="YES" miniaturizable="YES" resizable="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="196" y="240" width="480" height="270"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1470" height="923"/>
+            <view key="contentView" id="se5-gp-TjO" customClass="TOTPAuthenticatorView" customModule="MacGuardMechanism" customModuleProvider="target">
+                <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <textField focusRingType="none" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="JFl-Qn-a4G">
+                        <rect key="frame" x="192" y="123" width="96" height="24"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="24" id="1z2-LO-M8G"/>
+                            <constraint firstAttribute="width" constant="96" id="kOl-xI-N5e"/>
+                        </constraints>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="HEa-wp-xZB">
+                            <font key="font" usesAppearanceFont="YES"/>
+                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="jd3-8e-dUd">
+                        <rect key="frame" x="208" y="59" width="65" height="24"/>
+                        <buttonCell key="cell" type="push" title="Done" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Y1Z-PP-TZa">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="65" id="JBP-tH-CAx"/>
+                            <constraint firstAttribute="height" constant="24" id="x1w-C2-bXQ"/>
+                        </constraints>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="JFl-Qn-a4G" firstAttribute="centerY" secondItem="se5-gp-TjO" secondAttribute="centerY" id="1aL-kb-pgf"/>
+                    <constraint firstItem="jd3-8e-dUd" firstAttribute="top" secondItem="JFl-Qn-a4G" secondAttribute="bottom" constant="40" id="4mK-Na-phd"/>
+                    <constraint firstItem="jd3-8e-dUd" firstAttribute="centerX" secondItem="se5-gp-TjO" secondAttribute="centerX" id="nCT-mL-kfN"/>
+                    <constraint firstItem="JFl-Qn-a4G" firstAttribute="centerX" secondItem="se5-gp-TjO" secondAttribute="centerX" id="y5t-9d-nLh"/>
+                </constraints>
+            </view>
+            <connections>
+                <outlet property="delegate" destination="-2" id="0bl-1N-AYu"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="142"/>
+        </window>
+    </objects>
+</document>

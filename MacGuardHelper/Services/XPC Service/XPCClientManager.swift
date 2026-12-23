@@ -11,7 +11,7 @@ class XPCClientManager: NSObject, XPCUIClientProtocol {
     
     let xpcConnection = NSXPCConnection(machServiceName: "com.petasos.macGuard", options: .privileged)
     
-    func connect() {
+    func connect(completion: @escaping (Bool) -> Void) {
         xpcConnection.invalidationHandler = {
             print("❌ XPC Connection Invalidated: The sandbox blocked lookup, or the daemon is not running.")
         }
@@ -22,10 +22,10 @@ class XPCClientManager: NSObject, XPCUIClientProtocol {
         }
         setInterface(for: xpcConnection)
         xpcConnection.resume()
-        ping()
+        ping(completion: completion)
     }
     
-    func ping() {}
+    func ping(completion: @escaping (Bool) -> Void) {}
     
     func setInterface(for xpcConnection: NSXPCConnection) {}
 }

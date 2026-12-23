@@ -7,12 +7,13 @@
 
 import Foundation
 @objc protocol XPCUIListner: NSObjectProtocol {
-    func ping()
+    func ping(completion: @escaping (Bool) -> Void)
 }
 
 @objc protocol XPCUIClientProtocol: NSObjectProtocol {
 }
 
 @objc protocol XPCMechanismListner: NSObjectProtocol {
-    func ping()
+    func ping(completion: @escaping (Bool) -> Void)
+    func authenticate(totp: String, completion: (Bool) -> Void)
 }

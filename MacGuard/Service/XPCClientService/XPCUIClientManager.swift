@@ -21,11 +21,12 @@ class XPCUIClientManager: XPCClientManager {
         } as? XPCUIListner
     }
     
-    override func ping() {
+    override func ping(completion: @escaping (Bool) -> Void) {
         guard let proxy = getProxy() else {
             print("Pinging Failed")
+            completion(false)
             return
         }
-        proxy.ping()
+        proxy.ping(completion: completion)
     }
 }

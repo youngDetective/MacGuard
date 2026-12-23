@@ -11,7 +11,6 @@ import Foundation
 let delegate = XPCListnerDelegate()
 let listener = NSXPCListener(machServiceName: "com.petasos.macGuard")
 listener.delegate = delegate
-Logger.authentication.info("retriyingzzz")
 listener.resume()
 
 import Foundation

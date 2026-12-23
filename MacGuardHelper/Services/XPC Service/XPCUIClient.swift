@@ -24,7 +24,8 @@ identifier "com.petasos.macGuard" and anchor apple generic and certificate leaf[
         return true
     }
     
-    func ping() {
+    func ping(completion: @escaping (Bool) -> Void) {
         print("New XPC connection has been setup")
+        completion(true)
     }
 }
